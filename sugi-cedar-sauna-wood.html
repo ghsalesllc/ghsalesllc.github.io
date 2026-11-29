@@ -199,6 +199,9 @@ footer a{color:#fff}
 .phero h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:.35em;max-width:860px}
 .phero p.tag{font-size:clamp(1.02rem,2.2vw,1.22rem);max-width:720px;margin:0 0 1.5rem;color:#f3e9dc}
 .phero .cta-row{justify-content:flex-start}
+.pvid{background:#0a1218}
+.pvid video{display:block;width:100%;max-height:min(80vh,720px);object-fit:contain;background:#000;margin:0 auto}
+.pvid .cap{margin:0;text-align:center;color:#cfc4b8;font-size:.85rem;padding:8px 16px 12px}
 .prose{max-width:780px}
 .prose p,.prose li{color:#2e3a44}
 .prose h2{margin-top:1.6em}
@@ -218,6 +221,8 @@ footer a{color:#fff}
 .figrow figure{margin:0;border-radius:14px;overflow:hidden;background:#ddd}
 .figrow img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .figrow figcaption{background:#fff;font-size:.85rem;color:var(--muted);padding:8px 10px}
+.figrow a.lb{display:block;cursor:zoom-in}
+.lbx figcaption a{color:#f0c58f;font-weight:600;margin-left:.6em}
 .cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
 .cmp th,.cmp td{vertical-align:top}
 .cmp th{background:#f1e3d1;color:var(--wood-dark)}
@@ -740,6 +745,7 @@ SH.addEventListener('click',function(){var t=ORIGIN+'?'+new URLSearchParams({q:c
 R.addEventListener('click',function(e){var a=e.target.closest('a.gsc-ph, a.gsc-t');if(!a)return;var href=a.getAttribute('href')||'',i=href.indexOf('#item-');if(i<0)return;var aid=href.slice(i+1);if(document.getElementById(aid)){try{sessionStorage.removeItem('ghFrom');}catch(_){}return;}try{sessionStorage.setItem('ghFrom',JSON.stringify({id:aid.replace(/^item-/,''),u:location.origin+location.pathname+location.search,t:Date.now()}));}catch(_){};});var q0=new URLSearchParams(location.search).get('q');if(q0){inp.value=q0;run(q0);}
 window.addEventListener('pageshow',function(ev){if(ev.persisted&&inp.value)run(inp.value);});})();</script>
 <nav class="navstrip" aria-label="Site"><div class="wrap"><a href="index.html">Home</a><a href="catalog.html">Inventory</a><a href="sugi-cedar-sauna-wood.html" aria-current="page">Sugi Sauna Wood</a><a href="sauna-wood-calculator.html">Sauna Calculator</a><a href="sugi-vs-western-red-cedar.html">Sugi vs. Cedar</a><a href="sugi-cedar-decking.html">Sugi Decking</a><a href="redwood-lumber-nampa-boise.html">Redwood</a><a href="redwood-vs-japanese-sugi-cedar.html">Redwood vs. Sugi</a><a href="flooring-nampa-boise.html">Flooring</a><a href="flooring-installation.html">Flooring Installation</a><a href="cedar-tongue-and-groove-ceiling.html">Cedar T&amp;G Ceiling</a><a href="lvp-vs-laminate.html">LVP vs. Waterproof Laminate</a><a href="spc-rigid-core-flooring.html">What is SPC flooring</a><a href="msi-prescott-vs-cyrus.html">Prescott vs. Cyrus</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></div></nav>
+
 <header class="phero" style="background-image:url(sugi-customer-sauna-20261105.jpg)">
   <div class="wrap">
     <div class="eyebrow" style="color:#f0c58f">GH Sales Lumber &amp; Flooring &middot; Nampa, Idaho</div>
@@ -846,7 +852,7 @@ window.addEventListener('pageshow',function(ev){if(ev.persisted&&inp.value)run(i
 
 <div id="lbx" class="lbx" hidden role="dialog" aria-modal="true" aria-label="Photo"><button type="button" class="lbx-x" aria-label="Close">&times;</button><button type="button" class="lbx-n lbx-p" aria-label="Previous photo">&#8249;</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="lbx-n lbx-f" aria-label="Next photo">&#8250;</button></div>
 <script>(function(){var L=[].slice.call(document.querySelectorAll('a.lb'));if(!L.length)return;var b=document.getElementById('lbx'),im=b.querySelector('img'),fc=b.querySelector('figcaption'),i=0;
-function show(k){i=(k+L.length)%L.length;var a=L[i];im.src=a.getAttribute('href');im.alt=a.dataset.cap||'';fc.textContent=a.dataset.cap||'';}
+function show(k){i=(k+L.length)%L.length;var a=L[i];im.src=a.getAttribute('href');im.alt=a.dataset.cap||'';fc.textContent='';if(a.dataset.cap)fc.appendChild(document.createTextNode(a.dataset.cap+' '));var u=document.createElement('a');u.href=a.getAttribute('href');u.target='_blank';u.rel='noopener';u.textContent='View full size';u.setAttribute('aria-label','Open full-size image in a new tab');fc.appendChild(u);}
 function close(){b.hidden=true;document.body.style.overflow='';}
 L.forEach(function(a,k){a.addEventListener('click',function(e){e.preventDefault();show(k);b.hidden=false;document.body.style.overflow='hidden';b.querySelector('.lbx-x').focus();});});
 b.querySelector('.lbx-x').onclick=close;b.querySelector('.lbx-p').onclick=function(){show(i-1)};b.querySelector('.lbx-f').onclick=function(){show(i+1)};
