@@ -199,6 +199,9 @@ footer a{color:#fff}
 .phero h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:.35em;max-width:860px}
 .phero p.tag{font-size:clamp(1.02rem,2.2vw,1.22rem);max-width:720px;margin:0 0 1.5rem;color:#f3e9dc}
 .phero .cta-row{justify-content:flex-start}
+.pvid{background:#0a1218}
+.pvid video{display:block;width:100%;max-height:min(80vh,720px);object-fit:contain;background:#000;margin:0 auto}
+.pvid .cap{margin:0;text-align:center;color:#cfc4b8;font-size:.85rem;padding:8px 16px 12px}
 .prose{max-width:780px}
 .prose p,.prose li{color:#2e3a44}
 .prose h2{margin-top:1.6em}
@@ -519,37 +522,6 @@ footer a{color:#fff}
 }</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "MerchantReturnPolicy",
-   "@id": "https://ghsalesllc.com/#return-policy-flooring",
-   "applicableCountry": "US",
-   "returnPolicyCountry": "US",
-   "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-   "merchantReturnDays": 14,
-   "returnMethod": "https://schema.org/ReturnInStore",
-   "returnFees": "https://schema.org/RestockingFees",
-   "restockingFee": {
-    "@type": "QuantitativeValue",
-    "value": 20,
-    "unitCode": "P1",
-    "unitText": "percent"
-   },
-   "description": "20% restocking fee. Flooring returns accepted within 14 days in original packaging. No returns on special order, sale or damaged items.",
-   "merchantReturnLink": "https://ghsalesllc.com/#return-policy"
-  },
-  {
-   "@type": "MerchantReturnPolicy",
-   "@id": "https://ghsalesllc.com/#return-policy-final",
-   "applicableCountry": "US",
-   "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
-   "description": "All lumber and building material sales are final. No returns on special order, sale or damaged items.",
-   "merchantReturnLink": "https://ghsalesllc.com/#return-policy"
-  }
- ]
-}</script>
-<script type="application/ld+json">{
- "@context": "https://schema.org",
  "@type": "Product",
  "name": "MSI Cyrus SPC rigid core LVP",
  "description": "MSI Cyrus is a rigid-core luxury vinyl plank we special order for homes and rentals in Nampa, Boise and the Treasure Valley. It is 5 mm thick with a 12 mil wear layer and an attached pad, in 7\"x48\" planks or 9\"x60\" XL, with 40 wood-look colors — the same color names as MSI Prescott, in a thinner build.",
@@ -725,7 +697,37 @@ footer a{color:#fff}
   }
  ]
 }</script>
-</head>
+<script type="application/ld+json" id="ld-return-policies">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "MerchantReturnPolicy",
+   "@id": "https://ghsalesllc.com/#return-policy-flooring",
+   "applicableCountry": "US",
+   "returnPolicyCountry": "US",
+   "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+   "merchantReturnDays": 14,
+   "returnMethod": "https://schema.org/ReturnInStore",
+   "returnFees": "https://schema.org/RestockingFees",
+   "restockingFee": {
+    "@type": "QuantitativeValue",
+    "value": 20,
+    "unitCode": "P1",
+    "unitText": "percent"
+   },
+   "description": "20% restocking fee. Flooring returns accepted within 14 days in original packaging. No returns on special order, sale or damaged items.",
+   "merchantReturnLink": "https://ghsalesllc.com/#return-policy"
+  },
+  {
+   "@type": "MerchantReturnPolicy",
+   "@id": "https://ghsalesllc.com/#return-policy-final",
+   "applicableCountry": "US",
+   "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+   "description": "All lumber and building material sales are final. No returns on special order, sale or damaged items.",
+   "merchantReturnLink": "https://ghsalesllc.com/#return-policy"
+  }
+ ]
+}</script></head>
 <body>
 <div class="topbar">
   <div class="wrap">
@@ -766,6 +768,7 @@ SH.addEventListener('click',function(){var t=ORIGIN+'?'+new URLSearchParams({q:c
 R.addEventListener('click',function(e){var a=e.target.closest('a.gsc-ph, a.gsc-t');if(!a)return;var href=a.getAttribute('href')||'',i=href.indexOf('#item-');if(i<0)return;var aid=href.slice(i+1);if(document.getElementById(aid)){try{sessionStorage.removeItem('ghFrom');}catch(_){}return;}try{sessionStorage.setItem('ghFrom',JSON.stringify({id:aid.replace(/^item-/,''),u:location.origin+location.pathname+location.search,t:Date.now()}));}catch(_){};});var q0=new URLSearchParams(location.search).get('q');if(q0){inp.value=q0;run(q0);}
 window.addEventListener('pageshow',function(ev){if(ev.persisted&&inp.value)run(inp.value);});})();</script>
 <nav class="navstrip" aria-label="Site"><div class="wrap"><a href="index.html">Home</a><a href="catalog.html">Inventory</a><a href="sugi-cedar-sauna-wood.html">Sugi Sauna Wood</a><a href="sauna-wood-calculator.html">Sauna Calculator</a><a href="sugi-vs-western-red-cedar.html">Sugi vs. Cedar</a><a href="sugi-cedar-decking.html">Sugi Decking</a><a href="redwood-lumber-nampa-boise.html">Redwood</a><a href="redwood-vs-japanese-sugi-cedar.html">Redwood vs. Sugi</a><a href="flooring-nampa-boise.html">Flooring</a><a href="flooring-installation.html">Flooring Installation</a><a href="cedar-tongue-and-groove-ceiling.html">Cedar T&amp;G Ceiling</a><a href="lvp-vs-laminate.html">LVP vs. Waterproof Laminate</a><a href="spc-rigid-core-flooring.html">What is SPC flooring</a><a href="msi-prescott-vs-cyrus.html">Prescott vs. Cyrus</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></div></nav>
+
 <header class="phero" style="background-image:url(gen-full-cyrus-lead.jpg)">
   <div class="wrap">
     <div class="eyebrow" style="color:#f0c58f">GH Sales Lumber &amp; Flooring &middot; Nampa, Idaho</div>
