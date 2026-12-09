@@ -58,3 +58,16 @@ Our hours vary, so please call or text ahead if you're making a special trip. As
 ## Optional
 
 - [XML sitemap](https://ghsalesllc.com/sitemap.xml): canonical site page URLs
+
+## Guides
+- [All guides](https://ghsalesllc.com/guides.html): every GH Sales guide and calculator in one place (sauna, Sugi cedar and wood, flooring).
+
+## Sauna guides
+- [Sauna guides home](https://ghsalesllc.com/sauna-guides.html): start page for the GH Sales sauna guide series (planning, insulation, heaters, kits, salt walls, maintenance, DIY electrical).
+- [Planning a sauna](https://ghsalesllc.com/planning-a-sauna.html): barrel, outdoor cabin, indoor room, small-space, trailer and prefab kit saunas compared side by side: typical national cost range, Idaho winter use, permits and power, build difficulty, space and permanence, with a short page for each style.
+- [Sauna heater guide](https://ghsalesllc.com/sauna-heaters.html): how electric, wood-burning, gas, combi and infrared sauna heaters differ, how to size a heater by room volume, safety listings and clearances, and answers to common heater questions.
+- [Cheap sauna kits vs. well-built saunas](https://ghsalesllc.com/cheap-sauna-kits-vs-built-saunas.html): short, plain-language guides on whether budget barrel, cabin and tent saunas get hot in an Idaho winter: wall thickness, heater size and power, roofs and bases, upgrades, garages, and what a well-made sauna has.
+- [Red light therapy in a sauna](https://ghsalesllc.com/red-light-therapy-in-a-sauna.html): how red light panels fit a home sauna: panel types, heat ratings, mounting, eye and electrical safety, care, and what the research does and does not show.
+- [Himalayan salt walls in a sauna](https://ghsalesllc.com/sauna-salt-wall-guide.html): what a salt wall is, where it goes, how it is framed and lit, how to keep it dry and clean, and whether it suits a Finnish or an infrared sauna.
+- [Sauna maintenance guide](https://ghsalesllc.com/sauna-maintenance.html): plain-language upkeep for indoor, outdoor, barrel and trailer saunas: cleaning and drying, heater stones and elements, wood care and winterizing, door seals and vents, owner electrical checks, and a maintenance schedule.
+- [DIY sauna electrical guide](https://ghsalesllc.com/sauna-electrical-guide.html): heater circuits, heat-rated wire, wiring through the foil barrier, GFCI questions, sauna lighting, outdoor feeders, Idaho permits, and when to hire a licensed electrician.
