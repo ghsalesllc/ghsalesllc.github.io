@@ -856,9 +856,10 @@ var ORIGIN="https://ghsalesllc.com/",PH='208-606-0899',TEL='+12086060899',IDX=nu
 function setH(){h.style.setProperty('--gsbh',bar.offsetHeight+'px');}setH();window.addEventListener('resize',setH);
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function nz(s){return ' '+String(s||'').toLowerCase().replace(/\u00d7/g,'x').replace(/[\u2018\u2019\u201c\u201d"']/g,'').replace(/(\d)\s*x\s*(?=\d)/g,'$1x').replace(/[^a-z0-9.\/]+/g,' ').replace(/\s+/g,' ')+' ';}
-function load(){if(!ld)ld=fetch('search-index.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){IDX=j.map(function(o,i){o.k=i;o.ht=nz(o.t);o.hh=nz(o.t+' '+o.c+' '+(o.s||''));return o;});return IDX;}).catch(function(){ld=null;return null;});return ld;}
+function load(){if(!ld)ld=fetch('search-index.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){IDX=j.map(function(o,i){o.k=i;o.ht=nz(o.t);o.hh=nz(o.t+' '+o.c+' '+(o.s||''));if(o.fp&&Date.now()<o.fp_end)o.hh+=nz('sale on sale 10% off 10 off 10 percent off discount promotion');return o;});return IDX;}).catch(function(){ld=null;return null;});return ld;}
 function hit(hay,t){if(hay.indexOf(t)>-1)return 1;if(t.length>3&&t.slice(-1)==='s'&&hay.indexOf(t.slice(0,-1))>-1)return 1;return 0;}
-function find(q){var tk=nz(q).trim().split(' ').filter(Boolean);if(!tk.length)return [];var out=[];IDX.forEach(function(o){var sc=0;for(var i=0;i<tk.length;i++){var t=tk[i];if(!hit(o.hh,t))return;if(hit(o.ht,t))sc+=3;if(o.ht.indexOf(' '+t)>-1)sc+=2;}if(o.a==='in_stock')sc+=.5;out.push([sc,o]);});
+function fpExpire(){if(!IDX)return;IDX.forEach(function(o){if(o.fp&&Date.now()>=o.fp_end){o.p=o.fp_p;o.n=o.fp_n;o.hh=nz(o.t+' '+o.c+' '+(o.s||''));delete o.fp;}});}
+function find(q){fpExpire();var pq=String(q||'').trim().toLowerCase().replace(/\s+/g,' ');if(/^(sale|on sale|10 ?% ?off|10 off|10 percent off|in.stock sale)$/.test(pq)&&IDX.some(function(o){return o.fp;}))return IDX.filter(function(o){return o.fp;});var tk=nz(q).trim().split(' ').filter(Boolean);if(!tk.length)return [];var out=[];IDX.forEach(function(o){var sc=0;for(var i=0;i<tk.length;i++){var t=tk[i];if(!hit(o.hh,t))return;if(hit(o.ht,t))sc+=3;if(o.ht.indexOf(' '+t)>-1)sc+=2;}if(o.a==='in_stock')sc+=.5;out.push([sc,o]);});
 out.sort(function(a,b){return (b[0]-a[0])||(a[1].k-b[1].k);});return out.map(function(x){return x[1];});}
 function card(o){var onCat=/(?:^|\/)catalog\.html$/.test(location.pathname),u=onCat?('#'+o.id):('catalog.html?q='+encodeURIComponent(cur)+'#'+o.id),tg=o.a==='in_stock'?'In stock':'Special order';
 return '<article class="gsc"><a class="gsc-ph" href="'+u+'">'+(o.i?'<img src="'+E(o.i)+'" alt="'+E(o.t)+'" loading="lazy" width="400" height="300">':'')+'<span class="tag '+E(o.a)+'">'+tg+'</span></a><div class="gsc-b"><span class="gsc-c">'+E(o.c)+'</span><a class="gsc-t" href="'+u+'">'+E(o.t)+'</a>'+(o.p?'<div class="gsc-p">'+E(o.p)+(o.n?'<small>'+E(o.n)+'</small>':'')+'</div>':'')+
@@ -866,7 +867,7 @@ return '<article class="gsc"><a class="gsc-ph" href="'+u+'">'+(o.i?'<img src="'+
 function url(q){var u=new URLSearchParams(location.search);if(q)u.set('q',q);else u.delete('q');var s=u.toString();try{history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash);}catch(_){}}
 function on(){if(!h.classList.contains('gs-on')){y0=window.scrollY;h.classList.add('gs-on');R.hidden=false;window.scrollTo(0,0);}}
 function off(){if(!h.classList.contains('gs-on'))return;h.classList.remove('gs-on');R.hidden=true;G.innerHTML='';if(y0!==null){window.scrollTo(0,y0);y0=null;}}
-function show(q){if(!IDX){N.textContent='Searching\u2026';return;}var r=find(q),qq='\u201c'+E(q)+'\u201d';
+function show(q){fpExpire();if(!IDX){N.textContent='Searching\u2026';return;}var r=find(q),qq='\u201c'+E(q)+'\u201d';
 if(r.length){N.innerHTML=r.length+(r.length===1?' match':' matches')+' for '+qq;G.innerHTML=r.map(card).join('');C.innerHTML="<strong>Don't see what you need?</strong> Stock changes often, and flooring can be special ordered. Call or text <a href=\"tel:"+TEL+"\">"+PH+"</a>.";}
 else{N.innerHTML='No matches for '+qq;G.innerHTML='';C.innerHTML="Nothing online matches that search, but stock changes often. Call or text <a href=\"tel:"+TEL+"\">"+PH+"</a> and we'll tell you what we have.";}}
 function run(raw){var q=raw.trim().replace(/\s+/g,' ');X.hidden=!raw;url(q);if(cq&&cq.value!==q){cq.value=q;cq.dispatchEvent(new Event('input'));}
@@ -1147,7 +1148,7 @@ Manufactured using proprietary HDP—High Definition Porcelain® printing techno
 </div></article></div></div></section><p class="empty">Nothing matches that search. Call or text <a href="tel:+12086060899">208-606-0899</a> and we'll tell you what we have.</p>
 <div class="wrap"><div class="othercats"><h2>Other categories</h2><div class="cpills"><a href="flooring.html">Flooring &amp; Carpet</a><a href="japanese-sugi-cedar.html">Japanese Sugi Cedar</a><a href="lumber-beams.html">Lumber &amp; Beams</a><a href="paneling-siding-and-trim.html">Paneling, Siding, and Trim</a><a href="roofing.html">Roofing</a><a href="decking.html">Decking</a><a href="outdoor-structures.html#item-854407534322320">Outdoor Structures</a><a href="live-edge-slabs.html">Live Edge Slabs</a><a href="general-building-materials.html">General Building Materials</a><a href="wooden-buckets-decor.html">Wooden Buckets &amp; Decor</a><a href="miscellaneous.html">Miscellaneous</a><a href="redwood-lumber-nampa-boise.html">Redwood</a><a href="catalog.html">All products</a></div></div>
 <div class="cta"><p><strong>Don't see what you need?</strong> Stock changes often, and flooring can be special ordered. Call or text 208-606-0899.</p><a class="b call" href="sms:+12086060899">Text 208-606-0899</a></div></div></main>
-<footer><div class="wrap"><span>&copy; 2026 GH Sales Lumber &amp; Flooring &middot; 1113 N 39th St, Nampa, ID<br><small>Serving Nampa, Caldwell, Boise, Meridian, Kuna, Star, Middleton, Emmett and the surrounding Treasure Valley. Items are for pickup at 1113 N 39th St, Nampa, ID 83687. Delivery available, call for a quote.</small><br><small>Serving the Treasure Valley since 2022</small></span><span>Updated December 9, 2026 &middot; <a href="guides.html">Guides</a> &middot; <a href="about.html">About</a> &middot; <a href="disclaimer.html">Disclaimer</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="tel:+12086060899">208-606-0899</a> &middot; <a href="mailto:info@ghsalesllc.com">info@ghsalesllc.com</a></span></div><div class="wrap rpol" id="return-policy"><h2>Return Policy</h2><p>All lumber and building material sales are final. Flooring returns are accepted within 14 days in original packaging with a 20% restocking fee. No returns on special order, sale or damaged items. Please inspect all items at loading.</p><p>Items are for pickup at 1113 N 39th St, Nampa, ID 83687. Delivery available, call for a quote.</p><p>Items marked AS IS are sold as is, with all faults.</p><p>Brand and product names are trademarks of their owners. GH Sales Lumber &amp; Flooring isn't affiliated with or endorsed by them unless we say so.</p></div></footer>
+<footer><div class="wrap"><span>&copy; 2026 GH Sales Lumber &amp; Flooring &middot; 1113 N 39th St, Nampa, ID<br><small>Serving Nampa, Caldwell, Boise, Meridian, Kuna, Star, Middleton, Emmett and the surrounding Treasure Valley. Items are for pickup at 1113 N 39th St, Nampa, ID 83687. Delivery available, call for a quote.</small><br><small>Serving the Treasure Valley since 2022</small></span><span>Updated December 28, 2026 &middot; <a href="guides.html">Guides</a> &middot; <a href="about.html">About</a> &middot; <a href="disclaimer.html">Disclaimer</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="tel:+12086060899">208-606-0899</a> &middot; <a href="mailto:info@ghsalesllc.com">info@ghsalesllc.com</a></span></div><div class="wrap rpol" id="return-policy"><h2>Return Policy</h2><p>All lumber and building material sales are final. Flooring returns are accepted within 14 days in original packaging with a 20% restocking fee. No returns on special order, sale or damaged items. Please inspect all items at loading.</p><p>Items are for pickup at 1113 N 39th St, Nampa, ID 83687. Delivery available, call for a quote.</p><p>Items marked AS IS are sold as is, with all faults.</p><p>Brand and product names are trademarks of their owners. GH Sales Lumber &amp; Flooring isn't affiliated with or endorsed by them unless we say so.</p></div></footer>
 <div id="gm" class="gm" hidden role="dialog" aria-modal="true" aria-labelledby="gm-t"><div class="gm-box"><button class="gm-x" type="button" aria-label="Close">&times;</button><div class="gm-media"><div class="gm-track"></div><span class="gm-count"></span><button class="gm-nav gm-prev" type="button" aria-label="Previous photo">&#8249;</button><button class="gm-nav gm-next" type="button" aria-label="Next photo">&#8250;</button><div class="gm-dots"></div><div class="gm-thumbs"></div></div><div class="gm-info"></div></div></div>
 <script>
 (function(){var av='all',q='',open={},sub={};
@@ -1157,7 +1158,7 @@ if(qv)u.set('q',qv);else u.delete('q');
 if(av&&av!=='all')u.set('show',av);else u.delete('show');
 u.delete('sort');u.delete('type');
 var sel=document.querySelector('select.sortq');
-if(sel){var m=sel.value||'f';if(m.charAt(0)==='t'){var sl={1:'lvp-spc',2:'rigid-core',3:'engineered',4:'solid-hardwood',5:'carpet'}[+m.slice(1)];if(sl)u.set('type',sl);}else if(m!=='f'){u.set('sort',{lh:'sqft-asc',hl:'sqft-desc',pl:'price-asc',ph:'price-desc',ai:'in-stock',as:'special-order'}[m]||m);}}
+if(sel){var m=sel.value||'f';if(m.charAt(0)==='t'){var sl={1:'lvp-spc',2:'rigid-core',3:'engineered',4:'solid-hardwood',5:'carpet'}[+m.slice(1)];if(sl)u.set('type',sl);}else if(m!=='f'){u.set('sort',{lh:'sqft-asc',hl:'sqft-desc',pl:'price-asc',ph:'price-desc',ai:'in-stock',as:'special-order',fp:'in-stock-sale'}[m]||m);}}
 var sz=document.querySelector('select.sizeq');if(sz&&sz.value&&sz.value!=='all')u.set('size',sz.value);else u.delete('size');
 var sv=null;cats.forEach(function(c){if(sub[c.id]&&sub[c.id]!=='all')sv=sub[c.id];});if(sv)u.set('sub',sv);else u.delete('sub');
 var us=u.toString(),next=location.pathname+(us?'?'+us:'')+location.hash;
@@ -1166,17 +1167,17 @@ function restoreUrl(){var u=new URLSearchParams(location.search),q0=u.get('q'),i
 if(q0&&inp){inp.value=q0;q=q0.trim().toLowerCase().replace(/\s+/g,' ');apply();setTimeout(function(){var c=document.querySelector('.controls');if(c)c.scrollIntoView();},50);}
 var typ=(u.get('type')||'').toLowerCase(),srt=(u.get('sort')||'').toLowerCase(),sel=document.querySelector('select.sortq');
 var TM={'lvp-spc':'1','lvp':'1','spc':'1','vinyl':'1','1':'1','rigid-core':'2','rigid-hybrid':'2','hybrid':'2','hybrid-rigid-core':'2','hybrid-rigid':'2','rigid-core-laminate':'2','laminate':'2','2':'2','engineered':'3','engineered-hardwood':'3','3':'3','solid-hardwood':'4','hardwood':'4','solid':'4','4':'4','carpet':'5','5':'5'};
-var SM={'sqft-asc':'lh','lh':'lh','sqft-desc':'hl','hl':'hl','price-asc':'pl','pl':'pl','price-desc':'ph','ph':'ph','in-stock':'ai','ai':'ai','special-order':'as','as':'as','featured':'f','f':'f'};
+var SM={'sqft-asc':'lh','lh':'lh','sqft-desc':'hl','hl':'hl','price-asc':'pl','pl':'pl','price-desc':'ph','ph':'ph','in-stock':'ai','ai':'ai','special-order':'as','as':'as','in-stock-sale':'fp','fp':'fp','featured':'f','f':'f'};
 if(sel){var want=null;if(typ&&TM[typ])want='t'+TM[typ];else if(srt&&SM[srt])want=SM[srt];else if(srt.charAt(0)==='t'&&TM[srt.slice(1)])want='t'+TM[srt.slice(1)];
 if(want&&[].slice.call(sel.options).some(function(o){return o.value===want;})){sel.value=want;sel.dispatchEvent(new Event('change'));}}
 var sz=document.querySelector('select.sizeq'),szv=(u.get('size')||'').toLowerCase().replace(/x.*$/,'').replace(/[^0-9.]/g,'');
 if(sz&&szv&&[].slice.call(sz.options).some(function(o){return o.value===szv;})){sz.value=szv;sz.dispatchEvent(new Event('change'));}
-var p=u.get('show')||u.get('avail');if(p){var bb=document.querySelector('.seg button[data-av="'+p+'"]');if(bb)bb.click();}
+var p=u.get('show')||u.get('avail');if(p){var bb=document.querySelector('.seg button[data-av="'+p+'"]');if(!bb&&p==='flooring_promo')bb=document.querySelector('.seg button[data-av="in_stock"]');if(bb)bb.click();}
 var sub0=u.get('sub');if(sub0){[].slice.call(document.querySelectorAll('.subf button')).forEach(function(b){if(b.dataset.sub===sub0)b.click();});}}
 var cats=[].slice.call(document.querySelectorAll('.cat'));
 function apply(){var any=0,seen={};cats.forEach(function(c){var its=[].slice.call(c.querySelectorAll('.item')),n=0,shown=0,gm=0,sf=sub[c.id]||'all',lim=(av==='all'&&!q&&!open[c.id])?1000000000:1e9;
 var thSel=c.querySelector('select.sizeq'),thMin=(thSel&&thSel.value&&thSel.value!=='all')?parseFloat(thSel.value):0;
-its.forEach(function(it){var m=(av==='all'||it.dataset.av.split(' ').indexOf(av)>-1)&&(!q||q.split(' ').every(function(w){return it.dataset.s.indexOf(w)>-1}))&&(sf==='all'||!it.dataset.sub||it.dataset.sub===sf)&&(thMin===0||(it.dataset.th&&parseFloat(it.dataset.th)>=thMin));
+its.forEach(function(it){var m=(av==='all'||(av==='flooring_promo'?it.dataset.fp==='1':it.dataset.av.split(' ').indexOf(av)>-1))&&(!q||((document.querySelector('.fp-filter')&&/^(sale|on sale|10 ?% ?off|10 off|10 percent off|in.stock sale)$/.test(q))?it.dataset.fp==='1':q.split(' ').every(function(w){return it.dataset.s.indexOf(w)>-1})))&&(sf==='all'||!it.dataset.sub||it.dataset.sub===sf)&&(thMin===0||(it.dataset.th&&parseFloat(it.dataset.th)>=thMin));
 if(m&&q){var dk=(it.id||'').split('--')[0];if(dk){if(seen[dk])m=false;else seen[dk]=1;}}
 var g=it.classList.contains('gen');if(m){if(g)gm++;else n++;}var vis=m&&(g||n<=lim);it.classList.toggle('x',!vis);if(vis&&!g)shown++;});
 var so=c.querySelector('.sorow');if(so)so.style.display=so.querySelector('.item:not(.x)')?'':'none';
@@ -1184,7 +1185,13 @@ c.style.display=(n||gm||thMin)?'':'none';any+=n;var b=c.querySelector('.showall'
 var j=document.querySelector('.jump a[data-cat="'+c.id+'"]')||document.querySelector('.jump a[href="#'+c.id+'"]');if(j){j.style.display=n?'':'none';j.querySelector('.jc').textContent=n;}});
 document.querySelector('.empty').style.display=any?'none':'block';}
 [].slice.call(document.querySelectorAll('.seg button')).forEach(function(b){b.onclick=function(){av=b.dataset.av;
-[].slice.call(document.querySelectorAll('.seg button')).forEach(function(o){o.classList.toggle('on',o===b)});apply();syncUrl();}});
+[].slice.call(document.querySelectorAll('.seg button')).forEach(function(o){o.classList.toggle('on',o===b)});
+var fs=document.getElementById('sort-flooring');
+if(fs&&!window.fpSyncing){
+ if(av==='flooring_promo'&&fs.value!=='fp'&&fs.querySelector('option[value="fp"]')){window.fpSyncing=1;fs.value='fp';fs.dispatchEvent(new Event('change'));window.fpSyncing=0;}
+ else if(av!=='flooring_promo'&&fs.value==='fp'){window.fpSyncing=1;fs.value='f';fs.dispatchEvent(new Event('change'));window.fpSyncing=0;}
+}
+apply();syncUrl();};});
 var t;document.getElementById('q').oninput=function(e){clearTimeout(t);t=setTimeout(function(){q=e.target.value.trim().toLowerCase().replace(/\s+/g,' ');apply();syncUrl();},150)};
 cats.forEach(function(c){var b=c.querySelector('.showall');if(b)b.onclick=function(){open[c.id]=1;apply();syncUrl();};
 [].slice.call(c.querySelectorAll('.subf button')).forEach(function(sb){sb.onclick=function(){sub[c.id]=sb.dataset.sub;
@@ -1244,7 +1251,7 @@ window.addEventListener('hashchange',function(){var h=location.hash;if(h.indexOf
 var sg=sel.closest('.cat').querySelector('.sogrid'),soIts=sg?[].slice.call(sg.children):[];soIts.forEach(function(e,i){e.dataset.o=1000+i;});
 function rank(e,m){var k=e.dataset.q,r=(k==='so'||!k)?2:(k==='n'?1:0);if(m==='hl'&&r===2)r=-1;return r;}
 var TN=["LVP / SPC", "Hybrid Rigid Core / Laminate", "Engineered Hardwood", "Solid Hardwood", "Carpet"];
-sel.onchange=function(){var m=sel.value;[].slice.call(g.querySelectorAll('.tdiv')).forEach(function(d){d.remove();});var tt=m.charAt(0)==='t'?m.slice(1):null;var av=m==='ai'?'in_stock':(m==='as'?'special_order':null);
+sel.onchange=function(){var m=sel.value;[].slice.call(g.querySelectorAll('.tdiv')).forEach(function(d){d.remove();});var tt=m.charAt(0)==='t'?m.slice(1):null;var av=(m==='ai'||m==='fp')?'in_stock':(m==='as'?'special_order':null);
 [].slice.call(document.querySelectorAll('#'+sel.closest('.cat').id+' .tclone')).forEach(function(d){d.remove();});
 function tl(e){return (e.dataset.t||'9').split(' ');}
 function tr(e){if(e.dataset.tt)return e.dataset.tt===tt?0:+e.dataset.tt;var l=tl(e);return l.indexOf(tt)>-1?0:+l[0];}
@@ -1257,7 +1264,15 @@ if(ra===0){var d=parseFloat(a.dataset.q)-parseFloat(b.dataset.q);if(d)return m==
 if(tt){var f1=srt.filter(function(e){return tr(e)===0;})[0],f2=srt.filter(function(e){return tr(e)!==0;})[0];
 function dv(txt,bef){var d=document.createElement('div');d.className='tdiv';d.textContent=txt;g.insertBefore(d,bef);}
 if(f1)dv(TN[tt-1],f1);if(f2)dv('Other flooring',f2);}
-if(av){var a1=srt.filter(function(e){return e.dataset.av===av;})[0],a2=srt.filter(function(e){return e.dataset.av!==av;})[0];function dv2(txt,bef){var d=document.createElement('div');d.className='tdiv';d.textContent=txt;g.insertBefore(d,bef);}
+if(!window.fpSyncing&&sel.id==='sort-flooring'){
+ var fb=document.querySelector('.seg button[data-av="flooring_promo"]');
+ var current=document.querySelector('.seg button.on');
+ window.fpSyncing=1;
+ if(m==='fp'&&fb){fb.click();}
+ else if(m!=='fp'&&current&&current.dataset.av==='flooring_promo'){var all=document.querySelector('.seg button[data-av="all"]');if(all)all.click();}
+ window.fpSyncing=0;
+}
+if(av&&m!=='fp'){var a1=srt.filter(function(e){return e.dataset.av===av;})[0],a2=srt.filter(function(e){return e.dataset.av!==av;})[0];function dv2(txt,bef){var d=document.createElement('div');d.className='tdiv';d.textContent=txt;g.insertBefore(d,bef);}
 if(a1)dv2(av==='in_stock'?'In stock':'Special order',a1);if(a2)dv2(av==='in_stock'?'Special order':'In stock',a2);}apply();syncUrl();};});
 /* Greg t1064u 2026-11-12: compact custom sort menu (button + listbox; bottom sheet on phones). The hidden select keeps driving sort + URL state. */
 [].slice.call(document.querySelectorAll('select.sortq, select.sizeq')).forEach(function(sel,si){
